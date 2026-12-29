@@ -213,7 +213,7 @@ h2{font-size:clamp(25px,4vw,36px)}
   }
 }
 
-/* HALAMAN SURAT BARU */
+/* HALAMAN SURAT */
 
 #letterPage{
   padding:60px 20px 25px;
@@ -341,7 +341,7 @@ h2{font-size:clamp(25px,4vw,36px)}
   margin-top:15px;
 }
 
-/* GALERI FOTO 3D DI SEBELAH KANAN */
+/* GALERI FOTO 3D */
 
 .characters{
   width:100%;
@@ -415,6 +415,41 @@ h2{font-size:clamp(25px,4vw,36px)}
   opacity:.45;
 }
 
+/* TAMBAHAN MUSIK */
+
+.music-control{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:46px;
+  height:46px;
+  border:1px solid #ffffffa0;
+  border-radius:50%;
+  background:var(--accent);
+  color:white;
+  font-size:20px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:100;
+  box-shadow:0 5px 18px #0003;
+  transition:.3s;
+}
+
+.music-control:hover{
+  transform:scale(1.1);
+}
+
+.music-control.playing{
+  animation:musicPulse 2s infinite;
+}
+
+@keyframes musicPulse{
+  50%{
+    box-shadow:0 0 0 8px #641d4020,0 5px 18px #0003;
+  }
+}
+
 /* RESPONSIVE */
 
 @media(max-width:650px){
@@ -476,6 +511,13 @@ h2{font-size:clamp(25px,4vw,36px)}
   .letter-footer{
     bottom:10px;
   }
+
+  .music-control{
+    width:43px;
+    height:43px;
+    right:13px;
+    bottom:13px;
+  }
 }
 
 @media(max-height:600px) and (min-width:651px){
@@ -491,6 +533,21 @@ h2{font-size:clamp(25px,4vw,36px)}
 </head>
 
 <body>
+
+<!-- MUSIK MP3 -->
+<!-- Simpan file MP3 di folder yang sama dengan index.html -->
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="NICKY TIRTA & VANESSA ANGLE - Indah Cintaku ( Lyrics ).mp3" type="audio/mpeg">
+</audio>
+
+<button
+  class="music-control"
+  id="musicButton"
+  onclick="toggleMusic()"
+  aria-label="Putar atau jeda musik">
+  ♫
+</button>
 
 <div class="topbar">Gift For <span>&nbsp;Her ♡</span></div>
 
@@ -574,6 +631,68 @@ BUKA SURATKU ♡
 
 <script>
 
+/* MUSIK */
+
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicButton');
+
+function playMusic(){
+
+  if(backgroundMusic.paused){
+
+    backgroundMusic.volume = 0.5;
+
+    backgroundMusic.play()
+      .then(()=>{
+        updateMusicButton();
+      })
+      .catch(error=>{
+        console.log("Musik belum dapat diputar:",error);
+      });
+
+  }
+}
+
+function toggleMusic(){
+
+  if(backgroundMusic.paused){
+
+    backgroundMusic.volume = 0.5;
+
+    backgroundMusic.play()
+      .then(()=>{
+        updateMusicButton();
+      })
+      .catch(error=>{
+        console.log("Musik gagal diputar:",error);
+      });
+
+  }else{
+
+    backgroundMusic.pause();
+    updateMusicButton();
+
+  }
+}
+
+function updateMusicButton(){
+
+  if(backgroundMusic.paused){
+
+    musicButton.innerHTML = '♫';
+    musicButton.classList.remove('playing');
+
+  }else{
+
+    musicButton.innerHTML = 'Ⅱ';
+    musicButton.classList.add('playing');
+
+  }
+}
+
+backgroundMusic.addEventListener('play',updateMusicButton);
+backgroundMusic.addEventListener('pause',updateMusicButton);
+
 /* ANIMASI POHON */
 
 const canvas=document.getElementById('treeCanvas');
@@ -585,8 +704,6 @@ let animationStarted=false;
 let blossoms=[];
 let particles=[];
 let lastTime=0;
-
-/* POHON DIPERSEMPIT, TIDAK DILEBARKAN */
 
 const treeWidthScale=0.68;
 
@@ -909,6 +1026,8 @@ function openLetter(){
   document.getElementById('treePage').classList.remove('active');
   document.getElementById('letterPage').classList.add('active');
 
+  playMusic();
+
   startTypingLetter();
   arrangePhotos();
   window.scrollTo(0,0);
@@ -933,7 +1052,6 @@ function arrangePhotos(){
   const mobile=window.innerWidth<=650;
   const cardWidth=mobile?70:82;
 
-  /* Jarak antarfoto dibuat sedikit lebih renggang */
   const spacingFactor=1.22;
 
   const radius=
