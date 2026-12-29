@@ -122,7 +122,7 @@ h2{font-size:clamp(25px,4vw,36px)}
   opacity:.8;
 }
 
-/* HEART INFO - POSISI DI ATAS POHON */
+/* HEART INFO */
 
 .heart-info{
   position:absolute;
@@ -370,7 +370,10 @@ h2{font-size:clamp(25px,4vw,36px)}
   height:115px;
   position:relative;
   transform-style:preserve-3d;
+
+  /* PUTARAN TETAP BERJALAN */
   animation:rotateGallery 26s linear infinite;
+  will-change:transform;
 }
 
 .character-card{
@@ -386,32 +389,107 @@ h2{font-size:clamp(25px,4vw,36px)}
   box-shadow:0 8px 25px #641d4030;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
+
+  /* ANIMASI HOVER */
+  transition:
+    filter .45s ease,
+    box-shadow .45s ease,
+    border-color .45s ease;
+
+  transform-style:preserve-3d;
 }
+
+/* FOTO */
 
 .character-card img{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
+
+  /* TRANSISI FOTO */
+  transition:
+    transform .65s cubic-bezier(.2,.8,.2,1),
+    filter .5s ease;
 }
+
+/* EFEK SAAT KURSOR MENDEKATI FOTO */
+
+.character-card:hover{
+  z-index:100;
+  border-color:#ffb6cb;
+
+  box-shadow:
+    0 0 12px #910029,
+    0 0 25px #a30238,
+    0 12px 35px #641d4060;
+
+  filter:brightness(1.08) saturate(1.2);
+}
+
+/* FOTO MEMBESAR DAN SEDIKIT BERPUTAR */
+
+.character-card:hover img{
+  transform:scale(1.22) rotate(3deg);
+  filter:brightness(1.12) contrast(1.05);
+}
+
+/* EFEK HATI PADA FOTO */
 
 .character-card .heart{
   position:absolute;
   right:6px;
   top:5px;
-  color:#880036;
+  color:#830236;
   font-size:14px;
   z-index:2;
   text-shadow:0 2px 5px white;
+  transition:transform .4s ease;
 }
+
+.character-card:hover .heart{
+  transform:scale(1.5) rotate(12deg);
+}
+
+/* PUTARAN GALERI TIDAK BERHENTI SAAT HOVER */
 
 @keyframes rotateGallery{
   from{transform:rotateY(0deg)}
   to{transform:rotateY(360deg)}
 }
 
-.carousel-3d:hover{
-  animation-play-state:paused;
+/* ANIMASI CAHAYA FOTO */
+
+.character-card:after{
+  content:"";
+  position:absolute;
+  top:-100%;
+  left:-100%;
+  width:50%;
+  height:300%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #ffffff80,
+    transparent
+  );
+  transform:rotate(25deg);
+  opacity:0;
+  pointer-events:none;
+}
+
+.character-card:hover:after{
+  opacity:1;
+  animation:photoShine .8s ease;
+}
+
+@keyframes photoShine{
+  from{
+    left:-100%;
+  }
+  to{
+    left:160%;
+  }
 }
 
 .letter-footer{
@@ -425,7 +503,7 @@ h2{font-size:clamp(25px,4vw,36px)}
   opacity:.45;
 }
 
-/* TAMBAHAN MUSIK */
+/* MUSIK */
 
 .music-control{
   position:fixed;
@@ -539,6 +617,13 @@ h2{font-size:clamp(25px,4vw,36px)}
   .characters{height:210px}
   .letter{max-height:190px}
 }
+
+@media(prefers-reduced-motion:reduce){
+  .character-card img,
+  .character-card{
+    transition:none;
+  }
+}
 </style>
 </head>
 
@@ -609,7 +694,7 @@ BUKA SURATKU ♡
 <div class="letter-layout">
 
 <div class="letter">
-<h2>Hai, My Love ♡</h2>
+<h2>Hi, My Love ♡</h2>
 <div id="typedContent"></div>
 <span id="typingCursor" aria-hidden="true">|</span>
 </div>
@@ -619,20 +704,43 @@ BUKA SURATKU ♡
 <div class="characters">
 <div class="carousel-3d" id="carousel3D">
 
-<div class="character-card"><img src="Foto1.jpg.jpg" alt="Foto 1"></div>
-<div class="character-card"><img src="Foto2.jpg.jpg" alt="Foto 2"></div>
-<div class="character-card"><img src="foto3.jpg.jpg" alt="Foto 3"></div>
-<div class="character-card"><img src="foto4.jpg.jpeg" alt="Foto 4"></div>
-<div class="character-card"><img src="Foto5.jpg.jpeg" alt="Foto 5"></div>
-<div class="character-card"><img src="Foto6.jpg.WEBP" alt="Foto 6"></div>
-<div class="character-card"><img src="foto8.jpg.jpeg" alt="Foto 8"></div>
-<div class="character-card"><img src="foto9.jpg.jpg" alt="Foto 9"></div>
+<div class="character-card">
+<img src="Foto1.jpg.jpg" alt="Foto 1">
+</div>
+
+<div class="character-card">
+<img src="Foto2.jpg.jpg" alt="Foto 2">
+</div>
+
+<div class="character-card">
+<img src="foto3.jpg.jpg" alt="Foto 3">
+</div>
+
+<div class="character-card">
+<img src="foto4.jpg.jpeg" alt="Foto 4">
+</div>
+
+<div class="character-card">
+<img src="Foto5.jpg.jpeg" alt="Foto 5">
+</div>
+
+<div class="character-card">
+<img src="Foto6.jpg.WEBP" alt="Foto 6">
+</div>
+
+<div class="character-card">
+<img src="foto8.jpg.jpeg" alt="Foto 8">
+</div>
+
+<div class="character-card">
+<img src="foto9.jpg.jpg" alt="Foto 9">
+</div>
 
 </div>
 </div>
 </div>
 
-<div class="letter-footer">KISAH DAN MOMENT KITA </div>
+<div class="letter-footer">KISAH DAN MOMENT KITA</div>
 
 </div>
 </section>
@@ -958,6 +1066,7 @@ function drawParticles(){
     ctx.fillStyle='#ed4b75';
     ctx.font=p.size*2+'px Arial';
     ctx.fillText('♥',p.x,p.y);
+
   });
 
   particles=particles.filter(p=>p.life>0);
@@ -1081,13 +1190,13 @@ window.addEventListener('resize',arrangePhotos);
 
 const letterParagraphs=[
 
-"Tidak terasa sudah penghujung tahun dan sudah siap mulai lembaran baru😁😊,berharap di tahun yang baru ini bakal memberikan kebahagian yang selalu menyertaimu sayang,dan mungkin ujian dan cobaan yang bakal datang juga bakal banyak tetap kuat yah saya selalu siap pasang badan untuk kamu,dan semoga semua keinginanmu tercapai,dan semua hal baik menghampiri dan hal buruk dijauhkan dari kamu💙.",
+"Tidak terasa sudah penghujung tahun dan sudah siap mulai lembaran baru😁😊,berharap di tahun yang baru ini bakal memberikan kebahagian yang selalu menyertaimu sayang,dan mungkin ujian dan cobaan yang bakal datang juga bakal banyak tetap kuat yah saya selalu siap pasang badan untuk kamu,dan semoga semua keinginanmu tercapai,dan semua hal baik menghampiri dan hal buruk dijauhkan dari kau.",
 
 "satu hal lagi,mungkin kalau saya kirim ini waktu nda bakar-bakar atau rayakan tahun baru selayaknya pasangan pada umumnya saya minta maaf yah sayang,yang harusnya dirayakan soalnya ini momen sekali dalam setahun,dan minta maaf belum bisa jadi apa yangg kau mau dan terimakasih sudah bertahan selama ini sayangku,kita usahakan ditahun depan nanti kita rayakan berdua😘😘😘,dan minta maaf belum bisa memanimu di hari hari special seperti ini.",
 
 "Tapi jikalau kita rayakan bakar bakar dan saya kirim ini,cuman mau bilang say thanks for you sayang,terimakasih atas semuanya yang awal sudah terima saya dan minta maaf untuk perilaku ku belakangan ini saya ngerasa juga banyak buat kau marah,mementingkan egoku terus,dan lain lain,mungkin dilembaran baru atau tahun baru ini kita berdua belajar jadi lebih baik untuk diri sendiri dan untuk satu sama lain🥰🥰.",
 
-"Mungkin cukup sampai sini saja karna,kalau saya ketik semua apa yang ada dalam hatiku ini untuk kau pasti kamu malas bacanya karna saking banyaknya.",
+"Mungkin cukup sampai sini sana karna kalau saya ketik semua apa yang ada dalam hatiku ini untuk kau pasti kamu malas bacanya karna saking banyaknya.",
 
 "Dan untuk ucapan pertama kepada orang pertama dan insyaallah orang terakhirku ini🥰",
 
