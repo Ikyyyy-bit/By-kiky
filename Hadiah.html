@@ -122,33 +122,39 @@ h2{font-size:clamp(25px,4vw,36px)}
   opacity:.8;
 }
 
+/* HEART INFO - POSISI DI ATAS POHON */
+
 .heart-info{
   position:absolute;
-  left:5%;
-  top:52%;
+  left:50%;
+  top:0;
+  transform:translate(-50%,-10px);
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:8px;
+  justify-content:center;
+  gap:6px;
+  width:max-content;
+  z-index:5;
   opacity:0;
-  transform:translateY(10px);
   transition:1.5s;
+  text-align:center;
 }
 
 .heart-info.show{
   opacity:1;
-  transform:translateY(0);
+  transform:translate(-50%,0);
 }
 
 .heart-icon{
-  width:43px;
-  height:43px;
+  width:38px;
+  height:38px;
   background:var(--accent);
   color:white;
   border-radius:50%;
   display:grid;
   place-items:center;
-  font-size:22px;
+  font-size:20px;
   box-shadow:0 5px 15px #0002;
   animation:heartBeat 1.6s infinite;
 }
@@ -158,15 +164,19 @@ h2{font-size:clamp(25px,4vw,36px)}
 }
 
 .counter-title{
-  font-size:9px;
-  opacity:.7;
+  font-size:10px;
+  font-weight:700;
+  opacity:1;
+  color:var(--accent);
+  text-shadow:0 1px 3px #ffffff;
 }
 
 .counter{
-  font-size:22px;
+  font-size:19px;
   font-weight:700;
-  letter-spacing:1.5px;
+  letter-spacing:1px;
   color:var(--accent);
+  text-shadow:0 1px 3px #ffffff;
 }
 
 .tree-caption{
@@ -460,8 +470,8 @@ h2{font-size:clamp(25px,4vw,36px)}
   }
 
   .heart-info{
-    left:0;
-    top:60%;
+    left:50%;
+    top:0;
   }
 
   #letterPage{
@@ -535,7 +545,6 @@ h2{font-size:clamp(25px,4vw,36px)}
 <body>
 
 <!-- MUSIK MP3 -->
-<!-- Simpan file MP3 di folder yang sama dengan index.html -->
 
 <audio id="backgroundMusic" loop preload="auto">
   <source src="NICKY TIRTA & VANESSA ANGLE - Indah Cintaku ( Lyrics ).mp3" type="audio/mpeg">
@@ -559,7 +568,7 @@ h2{font-size:clamp(25px,4vw,36px)}
 <div class="subtitle">SEBUAH HADIAH KECIL UNTUKMU</div>
 
 <p class="description">
-Sebuah kisah indah yang terus berkembang.
+SEBUAH KISAH INDAH YANG TERUS BERKEMBANG.
 </p>
 
 <div class="tree-scene">
@@ -574,14 +583,13 @@ Sebuah kisah indah yang terus berkembang.
 </div>
 
 <div class="tree-caption">
-Sebuah pohon kecil, seribu kenangan.
+SEBUAH POHON KECIL,SERIBU KENANGAN.
 </div>
 
 <button class="action" onclick="openLetter()">
 BUKA SURATKU ♡
 </button>
 
-<footer>DIBUAT DENGAN CINTA</footer>
 </div>
 </section>
 
@@ -611,20 +619,20 @@ BUKA SURATKU ♡
 <div class="characters">
 <div class="carousel-3d" id="carousel3D">
 
-<div class="character-card"><img src="Foto1.jpg.jpg" alt="Foto 7"></div>
-<div class="character-card"><img src="Foto2.jpg.jpg" alt="Foto 7"></div>
-<div class="character-card"><img src="foto3.jpg.jpg" alt="Foto 7"></div>
-<div class="character-card"><img src="foto4.jpg.jpeg" alt="Foto 7"></div>
-<div class="character-card"><img src="Foto5.jpg.jpeg" alt="Foto 7"></div>
-<div class="character-card"><img src="Foto6.jpg.WEBP" alt="Foto 7"></div>
-<div class="character-card"><img src="foto8.jpg.jpeg" alt="Foto 7"></div>
-<div class="character-card"><img src="foto9.jpg.jpg" alt="Foto 7"></div>
+<div class="character-card"><img src="Foto1.jpg.jpg" alt="Foto 1"></div>
+<div class="character-card"><img src="Foto2.jpg.jpg" alt="Foto 2"></div>
+<div class="character-card"><img src="foto3.jpg.jpg" alt="Foto 3"></div>
+<div class="character-card"><img src="foto4.jpg.jpeg" alt="Foto 4"></div>
+<div class="character-card"><img src="Foto5.jpg.jpeg" alt="Foto 5"></div>
+<div class="character-card"><img src="Foto6.jpg.WEBP" alt="Foto 6"></div>
+<div class="character-card"><img src="foto8.jpg.jpeg" alt="Foto 8"></div>
+<div class="character-card"><img src="foto9.jpg.jpg" alt="Foto 9"></div>
 
 </div>
 </div>
 </div>
 
-<div class="letter-footer">OUR STORY • OUR MEMORIES</div>
+<div class="letter-footer">KISAH DAN MOMENT KITA </div>
 
 </div>
 </section>
@@ -1079,8 +1087,6 @@ const letterParagraphs=[
 
 "Tapi jikalau kita rayakan bakar bakar dan saya kirim ini,cuman mau bilang say thanks for you sayang,terimakasih atas semuanya yang awal sudah terima saya dan minta maaf untuk perilaku ku belakangan ini saya ngerasa juga banyak buat kau marah,mementingkan egoku terus,dan lain lain,mungkin dilembaran baru atau tahun baru ini kita berdua belajar jadi lebih baik untuk diri sendiri dan untuk satu sama lain🥰🥰.",
 
-"Sebelum penutup,saya mau bilang sebenarnya itu kemarin ada perkataan yang agak nyletuk dihati,mau bilang cuman memang betul,tapi tanpa kau sadari juga sebenarnya yang bikin sakit itu pasti ku ss😭,bukan buat ngeliat kekuranganmu tapi buat saya tau dimana letak kurangku,bukan cuman letak kurang sih kayak kujadikan motivasi saja,dan ketikan yang bikin sakit hati itu yaitu (Cowok bukan cuman kau saya,memang beda mukanya tapi bukan cuman kau),memang betul sih bukan cuman saya tapi kalau diliat dari sisi lain seakan akan bisaka tergantikan,disitu titik paling patah hatiku yang ada dipikiranku itu bilang (Siap nda siap bakal ditinggalka ini juga),intinya apa-apa yang bikin sakit hati itu kucoba lupakan walaupun keingat terus dengan sendirinya,jadi saya minta maaf yah kalau kadang langsung cuek atau diam karna dulu pernahka bilang ini bikin sakitka ke mamaku tapi dimaraika jadi kebiasaanka diam terus",
-
 "Mungkin cukup sampai sini sana karna kalau saya ketik semua apa yang ada dalam hatiku ini untuk kau pasti kamu malas bacanya karna saking banyaknya.",
 
 "Dan untuk ucapan pertama kepada orang pertama dan insyaallah orang terakhirku ini🥰",
@@ -1089,7 +1095,7 @@ const letterParagraphs=[
 
 "Maaf belum bisa memberikan hadiah yang mewah kali ini cuman bisa memberikanmu sebuah hadiah kecil ini.",
 
-"Aku sayang kamu selamanya💙"
+"I love you💙"
 
 ];
 
